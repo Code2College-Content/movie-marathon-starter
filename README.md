@@ -20,7 +20,7 @@ What we look for:
 
 1. Press **Use this template**, then **Create a new repository**. Pick your own account and choose **Public**.
 2. In your new repo, press **Code**, then **Codespaces**, then **Create codespace**.
-3. Write your code in `theater.py`. Start with a short plan in the comments at the top.
+3. Write your code in `theater.py`. Start with a short plan in the comments at the top. Put any `input()` or menu under `if __name__ == "__main__":` so the checker can run.
 4. Run `python check.py` any time. It tells you which levels work.
 5. Commit and push each time you finish a piece, at least once per level.
 6. When you're done, go to the Coding assessment page on Homeroom, paste your repo link, record your video and take the quiz.
@@ -63,6 +63,7 @@ Return the (row, seat) of the leftmost seat of the best spot for the group, or N
 
 - Space: the group needs an empty seat on both sides. The end of a row counts as space, so a group can sit against the wall.
 - Best means closest to the middle of the theater. Distance is how many rows the group is from the middle row, plus how many seats the middle of the group is from the middle of its row.
+- Middles can be halves. In a row of 4 the middle is 2.5, and a group in seats 3 and 4 has its middle at 3.5. The middle row works the same way.
 - If two spots tie, pick the one further from the screen. If they still tie, pick the one further left.
 
 **Check yourself:** A group of 2 gets (3, 3), 3 gets (4, 6), 4 gets (4, 6) and 5 gets None.
@@ -73,9 +74,9 @@ Return the (row, seat) of the leftmost seat of the best spot for the group, or N
 
 Go through a night of bookings and cancellations in order. Return (final_chart, seated, waitlist).
 
-- ("book", name, size) gives the group its best spot from Level 3. If there isn't one, the name goes on the end of the waitlist.
+- ("book", name, size) gives the group its best spot from Level 3. If there isn't one, the name goes on the end of the waitlist. A new booking gets a spot if one fits, even if others are waiting.
 - ("cancel", name) opens that group's seats again. If the group was on the waitlist, just take them off it.
-- After seats open up, go through the waitlist once in order and seat every group that now fits.
+- After seats open up, go through the whole waitlist once in order and seat every group that now fits. If one doesn't fit, skip it and keep going.
 - seated is a dictionary of name to (row, seat) for the groups with seats at the end of the night. waitlist is a list of names.
 - The chart you were given must not change. Return a new one.
 
@@ -87,9 +88,10 @@ Go through a night of bookings and cancellations in order. Return (final_chart, 
 
 A group is staying for every show, and each show has different open seats. Return a list with the group's (row, seat) for each show, with as few moves as possible.
 
+- shows is a list of (time, chart) pairs, like SHOWS in data.py.
 - Every spot has to follow the space rule from Level 3.
 - A move is any time the group's spot changes from one show to the next.
-- If two plans have the same number of moves, pick the one with the smaller total distance from the middle. If they still tie, either one is right.
+- If two plans have the same number of moves, pick the one with the smaller total distance from the middle. Add up the distance at every show, even when the group stays put. If they still tie, either one is right.
 - If any show has no spot for the group, return None.
 
 **Check yourself:** Picking the best spot at each show makes a group of 2 move 3 times. The right plan moves them once: (2, 5), then (2, 2) for the rest of the night.
